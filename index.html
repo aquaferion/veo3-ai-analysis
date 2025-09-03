@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veo3 비디오 생성 AI - 완벽 분석 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #a78bfa;
+            --accent: #fbbf24;
+            --bg-dark: #0f172a;
+            --bg-light: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .section-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .section h2 {
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+        
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(51, 65, 85, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .code-lang {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        pre {
+            color: var(--text-secondary);
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .comment {
+            color: #64748b;
+            font-style: italic;
+        }
+        
+        /* Interactive Diagrams */
+        .diagram {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .flow-node {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .flow-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+        
+        .flow-arrow {
+            color: var(--primary);
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Tabs */
+        .tabs {
+            margin: 2rem 0;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+        
+        /* Feature Cards */
+        .feature-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(167, 139, 250, 0.1) 100%);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Progress Indicators */
+        .progress-container {
+            margin: 2rem 0;
+        }
+        
+        .progress-bar {
+            background: var(--bg-dark);
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 2s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .alert-info {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--primary);
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+        }
+        
+        /* Interactive Examples */
+        .interactive-demo {
+            background: var(--bg-light);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .demo-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .demo-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .demo-output {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 100px;
+            margin-top: 1rem;
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+            cursor: help;
+            border-bottom: 1px dotted var(--primary);
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            border: 1px solid var(--border);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-diagram {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-container">
+        <nav>
+            <div class="nav-brand">🎬 Veo3 AI Analysis</div>
+            <ul class="nav-links">
+                <li><a href="#overview">개요</a></li>
+                <li><a href="#architecture">아키텍처</a></li>
+                <li><a href="#components">핵심 컴포넌트</a></li>
+                <li><a href="#algorithm">알고리즘</a></li>
+                <li><a href="#implementation">구현</a></li>
+            </ul>
+        </nav>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Veo3 비디오 생성 AI 완벽 분석</h1>
+        <p>텍스트와 이미지로 고품질 비디오를 생성하는 최첨단 AI 모델의 모든 것</p>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>개요: Veo3란 무엇인가?</h2>
+            </div>
+            
+            <div class="card">
+                <h3><span class="card-icon">🎯</span> 핵심 개념</h3>
+                <p>Veo3는 Google이 개발한 최신 비디오 생성 AI 모델입니다. 이 모델은 단순한 텍스트 설명이나 이미지를 입력받아 고품질의 동영상을 생성할 수 있습니다.</p>
+                
+                <div class="alert alert-info">
+                    <span>💡</span>
+                    <div>
+                        <strong>쉬운 비유:</strong> Veo3는 "영화 감독 AI"라고 생각하면 됩니다. 
+                        당신이 "해변에서 뛰어노는 강아지"라고 설명하면, AI가 그 장면을 실제 동영상으로 만들어냅니다.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-title">Text → Video</div>
+                    <p>텍스트 설명만으로 동영상 생성</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <div class="feature-title">Image → Video</div>
+                    <p>정적 이미지를 동적 비디오로 변환</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Combined Mode</div>
+                    <p>텍스트와 이미지를 결합한 생성</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Architecture Section -->
+        <section id="architecture" class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>전체 아키텍처 구조</h2>
+            </div>
+            
+            <div class="diagram">
+                <h3>비디오 생성 파이프라인</h3>
+                <div class="flow-diagram">
+                    <div class="flow-node" onclick="showDetail('input')">입력 처리</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('encoding')">인코딩</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('diffusion')">Diffusion</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('decoding')">디코딩</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('output')">비디오 출력</div>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('tab1', this)">기본 구조</button>
+                    <button class="tab-btn" onclick="showTab('tab2', this)">상세 설명</button>
+                    <button class="tab-btn" onclick="showTab('tab3', this)">코드 분석</button>
+                </div>
+                
+                <div id="tab1" class="tab-content active">
+                    <div class="card">
+                        <h3>모델 구성 요소</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - ModelConfig</span>
+                                <button class="copy-btn" onclick="copyCode(this)">복사</button>
+                            </div>
+                            <pre><span class="comment"># 모델 설정 구조체</span>
+@dataclass
+class <span class="highlight">ModelConfig</span>:
+    <span class="comment"># 모델 차원 설정</span>
+    latent_dim: int = 512      <span class="comment"># 잠재 공간 차원</span>
+    hidden_dim: int = 1024      <span class="comment"># 은닉층 차원</span>
+    num_heads: int = 16         <span class="comment"># 어텐션 헤드 개수</span>
+    num_layers: int = 24        <span class="comment"># 트랜스포머 레이어 수</span>
+    
+    <span class="comment"># 비디오 사양</span>
+    num_frames: int = 16        <span class="comment"># 생성할 프레임 수</span>
+    frame_height: int = 64      <span class="comment"># 잠재 공간 높이</span>
+    frame_width: int = 64       <span class="comment"># 잠재 공간 너비</span></pre>
+                        </div>
+                        <p>이 설정은 모델의 전체적인 크기와 성능을 결정합니다. 더 큰 값은 더 좋은 품질을 의미하지만, 더 많은 계산이 필요합니다.</p>
+                    </div>
+                </div>
+                
+                <div id="tab2" class="tab-content">
+                    <div class="card">
+                        <h3>각 컴포넌트의 역할</h3>
+                        <ul style="line-height: 2;">
+                            <li><strong>Text Encoder (CLIP)</strong>: 텍스트를 AI가 이해할 수 있는 숫자 벡터로 변환</li>
+                            <li><strong>Image Encoder (VAE)</strong>: 이미지를 압축된 형태로 인코딩</li>
+                            <li><strong>Diffusion U-Net</strong>: 노이즈에서 의미있는 비디오로 변환하는 핵심 모델</li>
+                            <li><strong>Decoder</strong>: 압축된 표현을 실제 비디오 픽셀로 변환</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tab3" class="tab-content">
+                    <div class="card">
+                        <h3>메인 모델 클래스</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">Python - VideoGenerationModel</span>
+                            </div>
+                            <pre>class <span class="highlight">VideoGenerationModel</span>(nn.Module):
+    def __init__(self, config: ModelConfig):
+        super().__init__()
+        <span class="comment"># 주요 컴포넌트 초기화</span>
+        self.text_encoder = CLIPTextEncoder(config)
+        self.image_encoder = VAEEncoder(config)
+        self.diffusion_unet = DiffusionUNet3D(config)
+        self.scheduler = DiffusionScheduler(config)
+        self.decoder = self._build_decoder()</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Core Components Section -->
+        <section id="components" class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>핵심 컴포넌트 상세 분석</h2>
+            </div>
+            
+            <!-- Text Encoder -->
+            <div class="card">
+                <h3><span class="card-icon">📝</span> Text Encoder (CLIP 스타일)</h3>
+                
+                <div class="alert alert-info">
+                    <span>🎯</span>
+                    <div><strong>역할:</strong> "해변의 일몰"같은 텍스트를 AI가 이해할 수 있는 숫자 벡터로 변환합니다.</div>
+                </div>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Python - CLIPTextEncoder</span>
+                    </div>
+                    <pre>class <span class="highlight">CLIPTextEncoder</span>(nn.Module):
+    def __init__(self, config):
+        <span class="comment"># 토큰 임베딩: 각 단어를 벡터로 변환</span>
+        self.token_embedding = nn.Embedding(50000, config.hidden_dim)
+        
+        <span class="comment"># 위치 임베딩: 단어의 순서 정보 추가</span>
+        self.position_embedding = nn.Parameter(
+            torch.randn(1, 77, config.hidden_dim)
+        )
+        
+        <span class="comment"># 트랜스포머 블록: 문맥 이해</span>
+        self.transformer_blocks = nn.ModuleList([
+            TransformerBlock(...) for _ in range(12)
+        ])</pre>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h4>텍스트 인코딩 과정 시뮬레이션</h4>
+                    <div class="demo-controls">
+                        <input type="text" id="textInput" placeholder="텍스트 입력" value="A cat walking on the beach">
+                        <button class="demo-btn" onclick="simulateTextEncoding()">인코딩 시작</button>
+                    </div>
+                    <div class="demo-output" id="encodingOutput">
+                        결과가 여기에 표시됩니다...
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VAE Encoder -->
+            <div class="card">
+                <h3><span class="card-icon">🖼️</span> VAE Encoder (이미지/비디오 인코더)</h3>
+                
+                <div class="alert alert-warning">
+                    <span>⚡</span>
+                    <div><strong>핵심 개념:</strong> VAE는 이미지를 "압축"하여 중요한 특징만 추출합니다. 
+                    512x512 이미지를 64x64 잠재 공간으로 압축하면 계산이 64배 빨라집니다!</div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div>
+                        <h4>인코딩 과정</h4>
+                        <ol style="line-height: 2;">
+                            <li>입력 이미지를 받음 (3채널 RGB)</li>
+                            <li>여러 컨볼루션 레이어 통과</li>
+                            <li>다운샘플링으로 크기 축소</li>
+                            <li>잠재 공간 벡터 생성</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4>주요 레이어 구조</h4>
+                        <div class="code-block">
+                            <pre>self.down_blocks = [
+    ResnetBlock3D(128, 256, downsample=True),
+    ResnetBlock3D(256, 512, downsample=True),
+    ResnetBlock3D(512, 512, downsample=True),
+    ResnetBlock3D(512, 512, downsample=False)
+]</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Diffusion U-Net -->
+            <div class="card">
+                <h3><span class="card-icon">🌊</span> Diffusion U-Net 3D (핵심 생성 모델)</h3>
+                
+                <div class="alert alert-success">
+                    <span>🚀</span>
+                    <div><strong>이것이 핵심!</strong> U-Net은 노이즈를 점진적으로 제거하여 의미있는 비디오를 생성합니다.</div>
+                </div>
+                
+                <div class="progress-container">
+                    <h4>Diffusion 과정 (노이즈 → 비디오)</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill"
